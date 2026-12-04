@@ -7,17 +7,18 @@
     </picture>
   </a>
 
-  <h1>SUNTEK MTK Flash Studio for macOS</h1>
+  <h1>SUNTEK MTK Flash Studio (macOS &amp; Windows)</h1>
 
   <p>
-    <strong>Official macOS Firmware Flashing &amp; Device Management Studio for SUNTEK MediaTek Terminals (including SM6)</strong> &middot; <em>Enjoy Smarter Service</em><br>
-    Self-contained Universal 2 (<code>Apple Silicon</code> + <code>Intel</code>) desktop tool by <strong>SUNTEK Technology Co., Ltd.</strong>
+    <strong>Official macOS &amp; Windows Firmware Flashing &amp; Device Servicing Release for SUNTEK MediaTek Terminals (including SM6)</strong> &middot; <em>Enjoy Smarter Service</em><br>
+    Includes the self-contained Universal 2 (<code>Apple Silicon</code> + <code>Intel</code>) macOS Studio app and the official Windows SP Flash Tool package by <strong>SUNTEK Technology Co., Ltd.</strong>
   </p>
 
   <p>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Commercial_Utility-172A88?style=for-the-badge" alt="License"></a>
     <a href="https://github.com/SUNTEK-Official/suntek-mtk-flash-studio/releases"><img src="https://img.shields.io/github/v/release/SUNTEK-Official/suntek-mtk-flash-studio?style=for-the-badge&color=F39800&label=Release" alt="Latest Release"></a>
-    <img src="https://img.shields.io/badge/macOS-12.0%2B_Universal_2-2563EB?style=for-the-badge" alt="macOS Universal 2">
+    <img src="https://img.shields.io/badge/macOS-12.0%2B_Universal_2_(Notarized)-2563EB?style=for-the-badge" alt="macOS Universal 2">
+    <img src="https://img.shields.io/badge/Windows-10_%2F_11_(Included_in_Release)-0078D4?style=for-the-badge" alt="Windows Included in Release">
     <img src="https://img.shields.io/badge/Languages-14_Languages-18339F?style=for-the-badge" alt="14 Supported Languages">
     <a href="mailto:support@suntekai.com"><img src="https://img.shields.io/badge/Support-support%40suntekai.com-0B1437?style=for-the-badge" alt="Support"></a>
   </p>
@@ -34,11 +35,14 @@
   <img src="https://raw.githubusercontent.com/SUNTEK-Official/suntek-sdk-sm6/main/assets/banner-sm6.webp" alt="SUNTEK SM6 Smart POS Terminal" width="100%">
 </div>
 
+> [!IMPORTANT]
+> **Both macOS and Windows Tools Are Bundled in Every Release**: Each [**GitHub Release**](https://github.com/SUNTEK-Official/suntek-mtk-flash-studio/releases/latest) distributes **both** the Developer-ID signed &amp; Apple-Notarized macOS Universal 2 installer (`.dmg`) **and** the Windows SP Flash Tool package (`.zip`), verified together in `SHA256SUMS.txt`.
+
 ---
 
 ## Overview & Guided Workflow
 
-**SUNTEK MTK Flash Studio** (formerly *SUNTEK SM6 Flash Wizard*) is the official macOS desktop service workstation for upgrading, restoring, managing, and verifying **SUNTEK MediaTek commercial terminals**, with full out-of-the-box support for **SUNTEK SM6** (`MT6768` / `MT8786`) handheld Smart POS terminals over USB and LAN ADB. Designed for field engineers, distributors, and service centers, it bundles all required runtime components inside a signed macOS `.app` installer with zero Homebrew or driver setup required.
+**SUNTEK MTK Flash Studio** (formerly *SUNTEK SM6 Flash Wizard*) is the official macOS desktop service workstation for upgrading, restoring, managing, and verifying **SUNTEK MediaTek commercial terminals**, with full out-of-the-box support for **SUNTEK SM6** (`MT6768` / `MT8786`) handheld Smart POS terminals over USB and LAN ADB, paired with the official Windows SP Flash Tool release archive for Windows workstations. Designed for field engineers, distributors, and service centers, the macOS edition bundles all required runtime components inside a signed &amp; Apple-notarized `.app` installer with zero Homebrew or driver setup required.
 
 ```mermaid
 flowchart LR
@@ -49,7 +53,7 @@ flowchart LR
 ```
 
 > [!NOTE]
-> Application source code and proprietary servicing tools are the intellectual property of **SUNTEK Technology Co., Ltd.** This public repository hosts official documentation and SHA-256 verified signed macOS `.dmg` installers distributed exclusively via [**GitHub Releases**](https://github.com/SUNTEK-Official/suntek-mtk-flash-studio/releases).
+> Application source code and proprietary servicing tools are the intellectual property of **SUNTEK Technology Co., Ltd.** This public repository hosts official documentation and SHA-256 verified macOS `.dmg` and Windows `.zip` packages distributed exclusively via [**GitHub Releases**](https://github.com/SUNTEK-Official/suntek-mtk-flash-studio/releases).
 
 ---
 
@@ -70,12 +74,12 @@ flowchart LR
 
 ---
 
-## What's New in v2.1.0
+## What's New in v2.2.0
 
-- **Unified Family Rebrand (Full SM6 Support Retained)**: Renamed from *SUNTEK SM6 Flash Wizard* to **SUNTEK MTK Flash Studio** with a refreshed indigo/amber family icon and unified macOS Studio sidebar/toolbar layout, while maintaining full **SUNTEK SM6** (`MT6768` / `MT8786`) firmware & hardware compatibility.
-- **Built-in ADB Device Manager & Bonjour LAN Discovery**: Added dedicated **App Manager**, **File Manager**, **Logcat / Screenshot**, 1-click **Power Off for Flashing**, and automatic macOS Bonjour wireless ADB discovery.
-- **Operation History & Session-Locked Engineering View**: Added searchable flash/diagnostics history logs and a protected engineering diagnostics tab alongside the 5-step guided wizard.
-- **Quick 14-Language Globe Switcher & Pre-Flash File Guard**: Added an instant sidebar language switcher and automatic pre-flash check if the selected firmware archive has been modified or moved.
+- **Apple Notarization & Gatekeeper Ready**: macOS `.app` and `.dmg` builds are Developer-ID signed, Apple-notarized, and stapled for seamless Gatekeeper verification.
+- **Built-in Release Update Notification**: Checks GitHub Releases automatically on launch (with 6-hour caching and manual check in **Settings** / **About**) and displays a clickable bottom-left prompt in the sidebar whenever a newer release is available.
+- **Unified macOS + Windows Release Bundle**: Every GitHub Release now ships **both** `SUNTEK-MTK-Flash-Studio-<version>.dmg` (macOS Universal 2) and `SUNTEK-MTK-SP-Flash-Tool-v5.2444.00-Windows.zip` (Windows 10/11) with unified `SHA256SUMS.txt`.
+- **Reliability & Safety Hardening**: Strict storage format-failure detection, fail-closed oversized raw writes and MD5/directory pre-flash re-verification, mandatory hardware compatibility enforcement before flashing, improved ADB shutdown/path/pipe stability, and multi-window safety refinements.
 
 ---
 
@@ -89,27 +93,61 @@ flowchart LR
       </a>
     </td>
     <td>
-      <h3>SUNTEK MTK Flash Studio v2.1.0 (macOS Universal 2)</h3>
-      <p>Download the signed disk image and checksum manifest directly from the <a href="https://github.com/SUNTEK-Official/suntek-mtk-flash-studio/releases/latest"><b>Latest GitHub Release</b></a>.</p>
-      <ul>
-        <li><code>SUNTEK-MTK-Flash-Studio-2.1.0.dmg</code> &mdash; Signed macOS 12.0+ Universal 2 installer (Apple Silicon + Intel)</li>
-        <li><code>SHA256SUMS.txt</code> &mdash; Official SHA-256 verification digest</li>
-      </ul>
+      <h3>SUNTEK MTK Flash Studio v2.2.0 (macOS &amp; Windows)</h3>
+      <p>Download both platform packages and the unified checksum manifest directly from the <a href="https://github.com/SUNTEK-Official/suntek-mtk-flash-studio/releases/latest"><b>Latest GitHub Release</b></a>.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Asset Filename</th>
+            <th>Platform</th>
+            <th>Contents</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>SUNTEK-MTK-Flash-Studio-2.2.0.dmg</code></td>
+            <td>macOS 12.0+ (Apple Silicon &amp; Intel)</td>
+            <td>Signed &amp; Apple-Notarized <b>SUNTEK MTK Flash Studio.app</b></td>
+          </tr>
+          <tr>
+            <td><code>SUNTEK-MTK-SP-Flash-Tool-v5.2444.00-Windows.zip</code></td>
+            <td>Windows 10 / 11 (x64 &amp; x86)</td>
+            <td>Official MTK SP Flash Tool v5.2444.00 &amp; Download Agents</td>
+          </tr>
+          <tr>
+            <td><code>SHA256SUMS.txt</code></td>
+            <td>macOS &amp; Windows</td>
+            <td>Unified SHA-256 checksum manifest for both packages</td>
+          </tr>
+        </tbody>
+      </table>
     </td>
   </tr>
 </table>
 
-Always verify the downloaded `.dmg` checksum in macOS Terminal before installation:
+Always verify downloaded package checksums against `SHA256SUMS.txt` before installation:
 
 ```bash
+# macOS Terminal
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
-### Installation
+```powershell
+# Windows PowerShell
+Get-FileHash .\SUNTEK-MTK-SP-Flash-Tool-v5.2444.00-Windows.zip -Algorithm SHA256
+```
 
-1. Double-click `SUNTEK-MTK-Flash-Studio-2.1.0.dmg` to mount the disk image.
+### macOS Installation
+
+1. Double-click `SUNTEK-MTK-Flash-Studio-2.2.0.dmg` to mount the disk image.
 2. Drag **SUNTEK MTK Flash Studio.app** into your **Applications** folder.
 3. Launch **SUNTEK MTK Flash Studio** from **Applications** (the interface automatically matches your macOS system language, or use the sidebar globe menu / gear icon to choose any of the 14 built-in languages).
+
+### Windows Installation
+
+1. Download `SUNTEK-MTK-SP-Flash-Tool-v5.2444.00-Windows.zip` and verify its SHA-256 hash.
+2. Extract the `.zip` archive completely to a local folder (do **not** launch executables directly inside Windows compressed folder preview).
+3. Launch `flash_tool.exe` as Administrator when flashing MediaTek terminals.
 
 ---
 
@@ -145,8 +183,8 @@ shasum -a 256 -c SHA256SUMS.txt
 </details>
 
 <details>
-<summary><b>macOS warns about opening an app downloaded from the Internet</b></summary>
-<p>Always verify the `.dmg` with `shasum -a 256 -c SHA256SUMS.txt`. The application is Developer-ID signed; if macOS prompts on first launch from Downloads, copy it to <b>Applications</b> first and open it via Control-click -&gt; <b>Open</b>.</p>
+<summary><b>macOS asks to confirm opening an app downloaded from the Internet</b></summary>
+<p>Always verify the `.dmg` with `shasum -a 256 -c SHA256SUMS.txt`. The application and `.dmg` are Developer-ID signed, Apple-notarized, and stapled; copy **SUNTEK MTK Flash Studio.app** to **Applications** and confirm **Open** on first launch.</p>
 </details>
 
 ---
