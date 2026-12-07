@@ -74,11 +74,11 @@ flowchart LR
 
 ---
 
-## What's New in v2.2.1
+## What's New in v2.2.2
 
-- **About Dialog Status Feedback & Race Guard**: Clicking **Check for Updates** in **About** now displays inline progress and result states (up to date / update available / unreachable), and concurrent auto/manual update checks are generation-guarded.
-- **Resilient Post-Flash Verification**: Emits structured JSON diagnostics instead of an unhandled traceback if USB disconnects during fallback ADB property queries.
-- **Apple Notarization & Unified Windows Bundle**: Every GitHub Release ships Apple-Notarized **SUNTEK MTK Flash Studio** (`2.2.1`) alongside `SUNTEK-MTK-SP-Flash-Tool-v5.2444.00-Windows.zip` and `SHA256SUMS.txt`.
+- **Userdebug & Wi-Fi-Only Post-Flash Acceptance**: Aligns MTK `post-check` verified-boot acceptance with unlocked `userdebug` builds (`verifiedbootstate=orange`), supports non-A/B empty `slot_suffix`, and passes `ro.radio.noril=1` Wi-Fi-only terminals cleanly while keeping SM6 hardware safety locks intact.
+- **About Dialog Status Feedback & Race Guard**: Preserves inline update-check feedback in **About** and generation-guarded GitHub Release checks.
+- **Apple Notarization & Unified Windows Bundle**: Every GitHub Release ships Apple-Notarized **SUNTEK MTK Flash Studio** (`2.2.2`) alongside `SUNTEK-MTK-SP-Flash-Tool-v5.2444.00-Windows.zip` and `SHA256SUMS.txt`.
 
 ---
 
@@ -92,7 +92,7 @@ flowchart LR
       </a>
     </td>
     <td>
-      <h3>SUNTEK MTK Flash Studio v2.2.1 (macOS &amp; Windows)</h3>
+      <h3>SUNTEK MTK Flash Studio v2.2.2 (macOS &amp; Windows)</h3>
       <p>Download both platform packages and the unified checksum manifest directly from the <a href="https://github.com/SUNTEK-Official/suntek-mtk-flash-studio/releases/latest"><b>Latest GitHub Release</b></a>.</p>
       <table>
         <thead>
@@ -104,7 +104,7 @@ flowchart LR
         </thead>
         <tbody>
           <tr>
-            <td><code>SUNTEK-MTK-Flash-Studio-2.2.1.dmg</code></td>
+            <td><code>SUNTEK-MTK-Flash-Studio-2.2.2.dmg</code></td>
             <td>macOS 12.0+ (Apple Silicon &amp; Intel)</td>
             <td>Signed &amp; Apple-Notarized <b>SUNTEK MTK Flash Studio.app</b></td>
           </tr>
@@ -138,7 +138,7 @@ Get-FileHash .\SUNTEK-MTK-SP-Flash-Tool-v5.2444.00-Windows.zip -Algorithm SHA256
 
 ### macOS Installation
 
-1. Double-click `SUNTEK-MTK-Flash-Studio-2.2.1.dmg` to mount the disk image.
+1. Double-click `SUNTEK-MTK-Flash-Studio-2.2.2.dmg` to mount the disk image.
 2. Drag **SUNTEK MTK Flash Studio.app** into your **Applications** folder.
 3. Launch **SUNTEK MTK Flash Studio** from **Applications** (the interface automatically matches your macOS system language, or use the sidebar globe menu / gear icon to choose any of the 14 built-in languages).
 
