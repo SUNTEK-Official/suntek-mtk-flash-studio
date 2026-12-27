@@ -23,8 +23,8 @@ Licensee shall NOT:
 
 3. Bundled Third-Party Open-Source Software
 Open-source third-party software components included inside the distributed macOS
-application bundle (including unmodified upstream CLI utilities and dynamically linked
-system libraries) remain governed by their respective open-source licenses. Verbatim
+application bundle (including the MTKClient Python sources, the adb command-line tool,
+and dynamically linked libraries) remain governed by their respective open-source licenses. Verbatim
 attributions and full license texts are shipped inside the application bundle at:
   SUNTEK MTK Flash Studio.app/Contents/Resources/Sidecar/licenses/THIRD_PARTY_NOTICES.txt
 

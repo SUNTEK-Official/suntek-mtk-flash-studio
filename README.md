@@ -67,7 +67,7 @@ flowchart LR
 - **Strict Hardware & Firmware Safety Guards**:
   - Validates official SUNTEK MediaTek / **SM6** factory firmware packages offline (automatically rejecting incompatible files or OTA archives), checks for pre-flash file modifications, and supports optional **MD5 `.txt` / `.md5` integrity verification**.
   - Performs a mandatory read-only device compatibility check, **eMMC storage lifecycle check**, and **USB link speed diagnostic** before unlocking firmware writes.
-  - Hard-locks 25 critical calibration/security partitions (`nvram`, `nvdata`, `nvcfg`, `protect1/2`, `persist`, `seccfg`, `proinfo`, `frp`, etc.) across both **Upgrade System (Keep Data · Recommended)** and **Factory Reset / Clean Reinstall** modes.
+  - Never writes firmware to calibration/security partitions (`nvram`, `nvdata`, `nvcfg`, `protect1/2`, `persist`, `seccfg`, `proinfo`, `frp`, etc.) in either mode. **Factory Reset / Clean Reinstall** also erases `metadata`, which holds the old encryption keys of the user data; **Upgrade System (Keep Data · Recommended)** leaves it alone.
 - **Built-in ADB Device Manager & LAN Discovery**: Manage customer APKs, browse/transfer device files, capture screenshots/logcat, discover wireless ADB devices automatically via **macOS Bonjour (`dnssd`) & LAN scan**, and trigger 1-click power-off to enter Preloader/BROM flashing mode.
 - **High-Speed Flashing, History & Engineering Tools**: Displays overall component fraction (`X/N`), transfer speed, and ETA, plus operation history records, a session-locked engineering diagnostics view, and an interactive **15-Second Power Reset Guide**.
 - **Advanced Service Options**: Collapsed **Advanced Options** in **Settings** (`Cmd + ,`) allow enabling strict per-packet USB checksum verification for cable troubleshooting or loading a validated custom MediaTek Download Agent (`.bin`).
@@ -148,6 +148,12 @@ Get-FileHash .\SUNTEK-MTK-SP-Flash-Tool-v5.2444.00-Windows.zip -Algorithm SHA256
 1. Download `SUNTEK-MTK-SP-Flash-Tool-v5.2444.00-Windows.zip` and verify its SHA-256 hash.
 2. Extract the `.zip` archive completely to a local folder (do **not** launch executables directly inside Windows compressed folder preview).
 3. Launch `flash_tool.exe` as Administrator when flashing MediaTek terminals.
+
+> [!WARNING]
+> The Windows package is the original vendor SP Flash Tool. It has **no** added safeguards for SUNTEK terminals: it does not check the board, does not back up calibration data, and does not lock protected partitions.
+>
+> - Use **Download Only**, and leave `preloader` unticked.
+> - **Never use "Format All + Download"**. It permanently erases the IMEI, serial number, and calibration data of the unit.
 
 ---
 
