@@ -74,12 +74,12 @@ flowchart LR
 
 ---
 
-## What's New in v2.2.3
+## What's New in v2.2.4
 
-- **Event-Driven USB & Native ADB Discovery**: Uses IOKit property matching for MediaTek USB monitoring and native ADB Smart-Socket discovery for faster response and lower idle CPU usage.
-- **Streaming Sparse & Accelerated Workspace**: Speeds up sparse image planning and parallel firmware extraction while hardening AVB and archive traversal protections.
-- **Accurate Wireless ADB Discovery**: Filters out incomplete ARP records, non-LAN/public IPs, and VPN/TUN virtual interfaces so only real local network devices appear.
-- **Apple Notarization & Unified Windows Bundle**: Every GitHub Release ships Apple-Notarized **SUNTEK MTK Flash Studio** (`2.2.3`) alongside `SUNTEK-MTK-SP-Flash-Tool-v5.2444.00-Windows.zip` and `SHA256SUMS.txt`.
+- **Stronger Pre-Flash Hardware & Partition Safety Gates**: Matches protected partitions by canonical name against an explicit allow-list, verifies the live device GPT against the scatter layout before the first write, enforces active-slot safety checks, backs up device calibration data before writing, and re-verifies cached firmware CRC and raw image readback with per-partition progress reporting.
+- **Device-Bound Confirmation & Strict Post-Flash Verification**: Locks destructive ADB actions, conflict cleanup, and post-flash verification to the confirmed target device; invalidates stale validation state when firmware changes; rejects `red` or unknown AVB boot states during verification; and preserves damaged history files alongside cancelled flash records.
+- **Reproducible Self-Contained Runtime & Complete Licensing**: Pins bundled runtime components (`Python 3.12.13`, `adb`, `mtkclient`), trims unused payload binaries from the macOS bundle, and ships complete third-party license notices.
+- **Apple Notarization & Unified Windows Bundle**: Every GitHub Release ships Apple-Notarized **SUNTEK MTK Flash Studio** (`2.2.4`) alongside `SUNTEK-MTK-SP-Flash-Tool-v5.2444.00-Windows.zip` and `SHA256SUMS.txt`.
 
 ---
 
@@ -93,7 +93,7 @@ flowchart LR
       </a>
     </td>
     <td>
-      <h3>SUNTEK MTK Flash Studio v2.2.3 (macOS &amp; Windows)</h3>
+      <h3>SUNTEK MTK Flash Studio v2.2.4 (macOS &amp; Windows)</h3>
       <p>Download both platform packages and the unified checksum manifest directly from the <a href="https://github.com/SUNTEK-Official/suntek-mtk-flash-studio/releases/latest"><b>Latest GitHub Release</b></a>.</p>
       <table>
         <thead>
@@ -105,7 +105,7 @@ flowchart LR
         </thead>
         <tbody>
           <tr>
-            <td><code>SUNTEK-MTK-Flash-Studio-2.2.3.dmg</code></td>
+            <td><code>SUNTEK-MTK-Flash-Studio-2.2.4.dmg</code></td>
             <td>macOS 12.0+ (Apple Silicon &amp; Intel)</td>
             <td>Signed &amp; Apple-Notarized <b>SUNTEK MTK Flash Studio.app</b></td>
           </tr>
@@ -139,7 +139,7 @@ Get-FileHash .\SUNTEK-MTK-SP-Flash-Tool-v5.2444.00-Windows.zip -Algorithm SHA256
 
 ### macOS Installation
 
-1. Double-click `SUNTEK-MTK-Flash-Studio-2.2.3.dmg` to mount the disk image.
+1. Double-click `SUNTEK-MTK-Flash-Studio-2.2.4.dmg` to mount the disk image.
 2. Drag **SUNTEK MTK Flash Studio.app** into your **Applications** folder.
 3. Launch **SUNTEK MTK Flash Studio** from **Applications** (the interface automatically matches your macOS system language, or use the sidebar globe menu / gear icon to choose any of the 14 built-in languages).
 
